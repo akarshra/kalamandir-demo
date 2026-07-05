@@ -16,7 +16,7 @@
   <!-- FontAwesome for minimal luxury icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <link rel="stylesheet" href="style-v3.css?v=3.3">
+  <link rel="stylesheet" href="style-v3.css?v=3.4">
 </head>
 <body>
 
@@ -248,6 +248,14 @@
             </div>
             <div class="carousel-controls-hint">
               <span class="drag-hint"><i class="fa-solid fa-arrows-left-right"></i> Drag or Scroll to View</span>
+              <div class="lookbook-nav">
+                <button class="lookbook-nav-btn" id="lookbook-prev" aria-label="Previous Slide">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="lookbook-nav-btn" id="lookbook-next" aria-label="Next Slide">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -781,6 +789,6 @@
 
   <!-- Three.js WebGL Library for luxury 3D animations -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="app.js?v=3.1" defer></script>
+  <script src="app.js?v=3.2" defer></script>
 </body>
 </html>

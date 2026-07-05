@@ -379,6 +379,93 @@ document.addEventListener('DOMContentLoaded', () => {
       updateScrollbarThumb();
     });
 
+    // Prev / Next manual navigation buttons click
+    const prevArrow = document.getElementById('lookbook-prev');
+    const nextArrow = document.getElementById('lookbook-next');
+
+    if (prevArrow && nextArrow) {
+      prevArrow.addEventListener('click', () => {
+        const card = slider.querySelector('.carousel-card');
+        const cardWidth = card ? card.offsetWidth + 24 : 350; // offset width + gap
+        slider.scrollBy({
+          left: -cardWidth,
+          behavior: 'smooth'
+        });
+      });
+
+      nextArrow.addEventListener('click', () => {
+        const card = slider.querySelector('.carousel-card');
+        const cardWidth = card ? card.offsetWidth + 24 : 350; // offset width + gap
+        slider.scrollBy({
+          left: cardWidth,
+          behavior: 'smooth'
+        });
+      });
+    }
+
+    // Draggable Scrollbar Thumb Interaction
+    let isDraggingThumb = false;
+    let thumbStartX;
+    let initialScrollLeft;
+
+    scrollThumb.addEventListener('mousedown', (e) => {
+      isDraggingThumb = true;
+      thumbStartX = e.clientX;
+      initialScrollLeft = slider.scrollLeft;
+      document.body.classList.add('dragging-scrollbar');
+      e.stopPropagation();
+      e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isDraggingThumb) return;
+      const deltaX = e.clientX - thumbStartX;
+      const trackWidth = scrollThumb.parentElement.clientWidth;
+      const thumbWidth = scrollThumb.clientWidth;
+      const maxThumbTravel = trackWidth - thumbWidth;
+      
+      if (maxThumbTravel <= 0) return;
+      
+      const scrollRatio = deltaX / maxThumbTravel;
+      const maxSliderScroll = slider.scrollWidth - slider.clientWidth;
+      
+      slider.scrollLeft = initialScrollLeft + (scrollRatio * maxSliderScroll);
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (isDraggingThumb) {
+        isDraggingThumb = false;
+        document.body.classList.remove('dragging-scrollbar');
+      }
+    });
+
+    // Touch dragging support for mobile
+    scrollThumb.addEventListener('touchstart', (e) => {
+      isDraggingThumb = true;
+      thumbStartX = e.touches[0].clientX;
+      initialScrollLeft = slider.scrollLeft;
+      e.stopPropagation();
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if (!isDraggingThumb) return;
+      const deltaX = e.touches[0].clientX - thumbStartX;
+      const trackWidth = scrollThumb.parentElement.clientWidth;
+      const thumbWidth = scrollThumb.clientWidth;
+      const maxThumbTravel = trackWidth - thumbWidth;
+      
+      if (maxThumbTravel <= 0) return;
+      
+      const scrollRatio = deltaX / maxThumbTravel;
+      const maxSliderScroll = slider.scrollWidth - slider.clientWidth;
+      
+      slider.scrollLeft = initialScrollLeft + (scrollRatio * maxSliderScroll);
+    }, { passive: true });
+
+    document.addEventListener('touchend', () => {
+      isDraggingThumb = false;
+    });
+
     // Set initial thumb position
     updateScrollbarThumb();
   }
