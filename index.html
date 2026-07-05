@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalamandir | Luxury Indian Bridal & Couture Heritage</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <meta name="description" content="Enter the world of Kalamandir. Discover an exquisite collection of luxury Indian couture, handmade bridal lehengas, handwoven silk sarees, and bespoke heritage craftsmanship.">
+  
+  <!-- Typography: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for minimal luxury icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style-v3.css?v=3.3">
+</head>
+<body>
+
+  <!-- Preloader Screen -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-content">
+      <div class="preloader-brand">
+        <div class="preloader-logo-wrap">
+          <img src="assets/logo.png" alt="Kalamandir Logo" class="preloader-logo-img">
+        </div>
+        <h2 class="preloader-logo">KALAMANDIR</h2>
+        <div class="preloader-sub">COUTURE</div>
+      </div>
+      <div class="preloader-loader-wrap">
+        <div class="preloader-progress" id="preloader-progress"></div>
+      </div>
+      <div class="preloader-percentage" id="preloader-percentage">00</div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+
+  <!-- Transparent Floating Navigation -->
+  <header class="main-header" id="main-header">
+    <nav class="nav-container">
+      <a href="#" class="brand-logo">
+        <div class="logo-icon-wrap">
+          <img src="assets/logo.png" alt="Kalamandir Logo" class="logo-icon">
+        </div>
+        <div class="logo-text-wrap">
+          <div class="logo-main">KALAMANDIR</div>
+          <div class="logo-sub">COUTURE</div>
+        </div>
+      </a>
+
+      <div class="nav-linkscenter">
+        <a href="#collections" class="nav-link-item animated-underline">Collections</a>
+        <a href="#heritage" class="nav-link-item animated-underline">The House</a>
+        <a href="#shipping" class="nav-link-item animated-underline">Boutiques</a>
+      </div>
+
+      <div class="nav-linksright">
+        <a href="#consultation" class="magnetic-btn nav-cta-btn">
+          <span>Bespoke Appointment</span>
+        </a>
+      </div>
+
+      <div class="nav-menu-btn" id="nav-toggle" aria-label="Toggle navigation menu">
+        <span class="btn-line"></span>
+        <span class="btn-line"></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Overlay Mobile Navigation Menu -->
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav-bg"></div>
+    <div class="mobile-nav-content">
+      <div class="mobile-nav-links">
+        <a href="#collections" class="mobile-nav-link" data-index="1">Collections</a>
+        <a href="#bridal-story" class="mobile-nav-link" data-index="2">The Bridal Edit</a>
+        <a href="#heritage" class="mobile-nav-link" data-index="3">Craftsmanship</a>
+        <a href="#shipping" class="mobile-nav-link" data-index="4">Boutiques</a>
+        <a href="#consultation" class="mobile-nav-link" data-index="5">Book Consultation</a>
+      </div>
+      <div class="mobile-nav-footer">
+        <p class="mobile-nav-meta">KALAMANDIR HERITAGE HOUSE</p>
+        <div class="mobile-nav-socials">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <canvas id="hero-3d-canvas"></canvas>
+      
+      <div class="hero-text-column">
+        <span class="hero-meta fade-reveal">THE AUTUMN - WINTER BRIDAL EDIT</span>
+        <h1 class="hero-title fade-reveal delay-1">Celestial<br><em>Heritage</em></h1>
+        <p class="hero-description fade-reveal delay-2">An ode to time-honored Indian craftsmanship, woven into masterfully tailored contemporary silhouettes.</p>
+        <div class="hero-actions fade-reveal delay-3">
+          <a href="#collections" class="magnetic-btn main-btn gold-btn">
+            <span>Explore Collection</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-img-column fade-reveal delay-2">
+        <div class="hero-frame-wrap">
+          <img src="assets/hero_bridal.png" alt="Kalamandir Bridal Couture" class="hero-frame-img" id="hero-img" fetchpriority="high">
+          <div class="hero-frame-overlay"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Editorial Collection Grid -->
+    <section class="collections-section" id="collections">
+      <div class="section-container">
+        <div class="section-header asymmetrical-layout">
+          <div class="header-left">
+            <span class="section-tag scroll-reveal">COUTURE PORTFOLIO</span>
+            <h2 class="section-title scroll-reveal">The Curated<br><em>Collections</em></h2>
+          </div>
+          <div class="header-right scroll-reveal">
+            <p class="section-lead-text">Four design chapters exploring luxury fabrics, custom embellishments, and tailored fits representing the pinnacle of Modern Indian Heritage.</p>
+          </div>
+        </div>
+
+        <div class="collections-grid">
+          <!-- Bridal Card -->
+          <div class="grid-card card-large scroll-reveal" id="card-bridal">
+            <div class="card-img-wrap">
+              <img src="assets/grid_bridal.png" alt="Bridal Couture" class="card-img lazy-img">
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-info">
+              <span class="card-meta">CHAPTER I</span>
+              <h3 class="card-title">Imperial Bridal</h3>
+              <p class="card-desc">Royal lehengas and traditional zardozi masterpieces designed for the modern bride.</p>
+              <a href="#consultation" class="card-action-btn"><span class="btn-text">View Details</span> <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+
+          <!-- Sarees Card -->
+          <div class="grid-card card-medium scroll-reveal" id="card-sarees">
+            <div class="card-img-wrap">
+              <img src="assets/grid_sarees.png" alt="Handwoven Silk Sarees" class="card-img lazy-img">
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-info">
+              <span class="card-meta">CHAPTER II</span>
+              <h3 class="card-title">Heritage Banarasis</h3>
+              <p class="card-desc">Masterpieces woven with real gold zari threads by generational artisans.</p>
+              <a href="#consultation" class="card-action-btn"><span class="btn-text">View Details</span> <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+
+          <!-- Designer Sarees Card -->
+          <div class="grid-card card-medium scroll-reveal" id="card-designer">
+            <div class="card-img-wrap">
+              <img src="assets/grid_designer.png" alt="Designer Sarees" class="card-img lazy-img">
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-info">
+              <span class="card-meta">CHAPTER III</span>
+              <h3 class="card-title">Modern Drapes</h3>
+              <p class="card-desc">Contemporary structures, featherlight tulles, and architectural elegance.</p>
+              <a href="#consultation" class="card-action-btn"><span class="btn-text">View Details</span> <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+
+          <!-- Indo-Western Card -->
+          <div class="grid-card card-large scroll-reveal" id="card-indowestern">
+            <div class="card-img-wrap">
+              <img src="assets/grid_indowestern.png" alt="Indo-Western Couture" class="card-img lazy-img">
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-info">
+              <span class="card-meta">CHAPTER IV</span>
+              <h3 class="card-title">Indo-Western Fusion</h3>
+              <p class="card-desc">Structured corsetry, fluid capes, and bespoke tailored trousers for modern luxury soirées.</p>
+              <a href="#consultation" class="card-action-btn"><span class="btn-text">View Details</span> <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Bridal Story -->
+    <section class="bridal-story-section" id="bridal-story">
+      <div class="section-container">
+        <div class="story-split-grid">
+          <div class="story-text-column scroll-reveal">
+            <span class="story-meta">THE HERITAGE CHRONICLES</span>
+            <h2 class="story-heading">Crafting the Legacies of Tomorrow</h2>
+            <div class="story-divider"></div>
+            <p class="story-paragraph">Every Kalamandir bridal creation is a collaboration between the designer and the generational artisans of our atelier. Guided by ancestral motifs and royal history, we spend up to 1,200 hours hand-carving and embroidering a single lehenga.</p>
+            <p class="story-paragraph secondary">A celebration of symmetry, classical motifs, and deep hues, each garment is tailored to tell the personal story of the bride who wears it, transitioning beautifully from a historic ritual to a modern legacy.</p>
+            
+            <div class="story-details-list">
+              <div class="detail-item">
+                <span class="detail-num">1200+</span>
+                <span class="detail-label">Hours of Crafting</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-num">24K</span>
+                <span class="detail-label">Gold Zari Embellishments</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-num">100%</span>
+                <span class="detail-label">Handcrafted Heritage</span>
+              </div>
+            </div>
+
+            <div class="story-cta-wrap">
+              <a href="#consultation" class="magnetic-btn main-btn gold-btn">
+                <span>Request Bridal Bespoke Preview</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="story-img-column scroll-reveal">
+            <div class="story-frame">
+              <div class="story-frame-bg"></div>
+              <img src="assets/story_bridal.png" alt="Model wearing Kalamandir Bridal Lehenga" class="story-main-img lazy-img">
+              <div class="frame-label">Couture Edit — No. 42</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Collection Carousel (Draggable Slider) -->
+    <section class="carousel-section" id="carousel-collections">
+      <div class="carousel-outer-wrap">
+        <div class="section-container">
+          <div class="carousel-header scroll-reveal">
+            <div>
+              <span class="section-tag">EDITORIAL LOOKBOOK</span>
+              <h2 class="section-title">The Seasonal <em>Edit</em></h2>
+            </div>
+            <div class="carousel-controls-hint">
+              <span class="drag-hint"><i class="fa-solid fa-arrows-left-right"></i> Drag or Scroll to View</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-viewport" id="carousel-viewport">
+          <div class="carousel-track" id="carousel-track">
+            
+            <!-- Slide 1 -->
+            <div class="carousel-card">
+              <div class="carousel-img-container">
+                <img src="assets/grid_bridal.png" alt="Detail 1" class="carousel-img">
+              </div>
+              <div class="carousel-card-meta">
+                <span class="carousel-number">01</span>
+                <h4 class="carousel-card-title">Zardozi Red Lehenga</h4>
+                <p class="carousel-card-desc">Royal silk base embellished with traditional stone and metal wirework.</p>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-card">
+              <div class="carousel-img-container">
+                <img src="assets/grid_sarees.png" alt="Detail 2" class="carousel-img">
+              </div>
+              <div class="carousel-card-meta">
+                <span class="carousel-number">02</span>
+                <h4 class="carousel-card-title">Golden Banarasi Silk</h4>
+                <p class="carousel-card-desc">Generational handloom weave made in Varanasi using silk and pure gold thread.</p>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-card">
+              <div class="carousel-img-container">
+                <img src="assets/grid_designer.png" alt="Detail 3" class="carousel-img">
+              </div>
+              <div class="carousel-card-meta">
+                <span class="carousel-number">03</span>
+                <h4 class="carousel-card-title">Architectural Silk Drape</h4>
+                <p class="carousel-card-desc">Structured corset blouse paired with a fluid, satin silk contemporary saree.</p>
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="carousel-card">
+              <div class="carousel-img-container">
+                <img src="assets/grid_indowestern.png" alt="Detail 4" class="carousel-img">
+              </div>
+              <div class="carousel-card-meta">
+                <span class="carousel-number">04</span>
+                <h4 class="carousel-card-title">Indo-Western Trousersuit</h4>
+                <p class="carousel-card-desc">Asymmetrical gold embroidery on structured crop jacket with cream trousers.</p>
+              </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="carousel-card">
+              <div class="carousel-img-container">
+                <img src="assets/hero_bridal.png" alt="Detail 5" class="carousel-img">
+              </div>
+              <div class="carousel-card-meta">
+                <span class="carousel-number">05</span>
+                <h4 class="carousel-card-title">The Celestial Lehenga</h4>
+                <p class="carousel-card-desc">Soft champagne hue intricately embroidered with starlight sequences and gold beads.</p>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+
+        <div class="carousel-scrollbar-container">
+          <div class="carousel-scrollbar-track">
+            <div class="carousel-scrollbar-thumb" id="carousel-scrollbar-thumb"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Consultation Banner -->
+    <section class="consultation-teaser" id="consultation-teaser">
+      <div class="teaser-content-box section-container scroll-reveal">
+        <div class="teaser-grid">
+          <div class="teaser-left">
+            <div class="teaser-decor">
+              <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 0V60M0 30H60" stroke="#B08D57" stroke-width="1"/>
+                <circle cx="30" cy="30" r="12" stroke="#B08D57" stroke-width="1"/>
+              </svg>
+            </div>
+            <h3 class="teaser-title">Bespoke <em>Atelier</em> Consultation</h3>
+            <p class="teaser-desc">Experience the luxury of custom couture from the comfort of your home. Connect virtually with our head designers for a private, bespoke design and measurement consultation.</p>
+          </div>
+          <div class="teaser-right">
+            <ul class="teaser-benefits">
+              <li><span class="icon-circle"><i class="fa-solid fa-video"></i></span> High Definition Digital Fabric Previews</li>
+              <li><span class="icon-circle"><i class="fa-solid fa-ruler-combined"></i></span> Virtual Master Measurement Assistance</li>
+              <li><span class="icon-circle"><i class="fa-solid fa-palette"></i></span> Custom Colorway and Embroidery Sketching</li>
+            </ul>
+            <a href="#consultation" class="magnetic-btn main-btn outline-btn gold-hover-btn">
+              <span>Book Virtual Atelier Appointment</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craftsmanship Detail Section -->
+    <section class="heritage-section" id="heritage">
+      <div class="section-container">
+        <div class="heritage-header scroll-reveal">
+          <span class="section-tag">THE CRAFT</span>
+          <h2 class="section-title">The Poetry of Generational <em>Hands</em></h2>
+        </div>
+
+        <div class="heritage-quote-row scroll-reveal">
+          <p class="heritage-quote">"True luxury is not defined by machines; it is the imprint of human breath, devotion, and patience woven directly into the fabric of time."</p>
+        </div>
+
+        <div class="crafts-grid">
+          <!-- Fabric detail -->
+          <div class="craft-card scroll-reveal">
+            <div class="craft-img-wrap">
+              <img src="assets/craft_fabric.png" alt="Weaving loom close-up" class="craft-img lazy-img">
+            </div>
+            <div class="craft-text">
+              <h3 class="craft-card-title">Handwoven Heritage</h3>
+              <p class="craft-card-desc">Our silk threads are dyed using natural extracts and woven on historic handlooms. The deliberate, slow weaving process ensures a tensile fabric with unique organic textures that define luxury.</p>
+            </div>
+          </div>
+
+          <!-- Embroidery detail -->
+          <div class="craft-card scroll-reveal">
+            <div class="craft-img-wrap">
+              <img src="assets/craft_embroidery.png" alt="Zardozi Embroidery" class="craft-img lazy-img">
+            </div>
+            <div class="craft-text">
+              <h3 class="craft-card-title">Traditional Zardozi</h3>
+              <p class="craft-card-desc">Zardozi, the art of gold embroidery, was brought to India in the 12th century. Our master craftsmen sew genuine gold wires, metal beads, and pearls onto heavy silk velvet base to create motifs of historical grandeur.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Worldwide Shipping Section -->
+    <section class="shipping-section" id="shipping">
+      <div class="section-container">
+        <div class="shipping-layout">
+          <div class="shipping-text scroll-reveal">
+            <span class="section-tag">GLOBAL ATELIER</span>
+            <h2 class="section-title">Bridging Heritage and the <em>World</em></h2>
+            <p class="shipping-desc">With luxury boutiques in global capitals and temperature-controlled white-glove courier shipping, the excellence of Kalamandir is available anywhere on earth. Every garment arrives pressed, boxed, and accompanied by its certified heritage craft passport.</p>
+            
+            <div class="shipping-hubs">
+              <div class="hub-item active" data-map-target="delhi">
+                <h4 class="hub-city">Delhi</h4>
+                <p class="hub-detail">Flagship House, Mehrauli. Fit boutique & Atelier.</p>
+              </div>
+              <div class="hub-item" data-map-target="london">
+                <h4 class="hub-city">London</h4>
+                <p class="hub-detail">Mayfair Boutique. By private appointment.</p>
+              </div>
+              <div class="hub-item" data-map-target="newyork">
+                <h4 class="hub-city">New York</h4>
+                <p class="hub-detail">Madison Avenue Salon. Seasonal trunk shows.</p>
+              </div>
+              <div class="hub-item" data-map-target="dubai">
+                <h4 class="hub-city">Dubai</h4>
+                <p class="hub-detail">Jumeirah Boutique. Full collection & custom studio.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="shipping-map-column scroll-reveal">
+            <div class="map-container">
+              <!-- Inline World Map SVG (Stylized minimalist dot grid / outline) -->
+              <svg class="world-map-svg" viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid Lines -->
+                <path d="M 0 100 H 1000 M 0 200 H 1000 M 0 300 H 1000 M 0 400 H 1000" stroke="#ECE6DD" stroke-width="0.5" stroke-dasharray="4 4" />
+                <path d="M 200 0 V 500 M 400 0 V 500 M 600 0 V 500 M 800 0 V 500" stroke="#ECE6DD" stroke-width="0.5" stroke-dasharray="4 4" />
+                
+                <!-- Stylized Earth Outline Paths (Minimalistic) -->
+                <path d="M150,150 Q160,110 200,100 T280,120 T330,90 T350,130 T320,180 T260,200 T180,240 T150,150 Z" fill="#ECE6DD" opacity="0.4" /> <!-- North America -->
+                <path d="M220,240 Q250,280 270,350 T290,450 T260,430 T210,330 T220,240 Z" fill="#ECE6DD" opacity="0.4" /> <!-- South America -->
+                <path d="M420,120 Q480,90 520,100 T580,70 T630,110 T600,160 T560,180 T480,180 T420,120 Z" fill="#ECE6DD" opacity="0.4" /> <!-- Europe -->
+                <path d="M450,190 Q500,200 540,240 T560,330 T530,400 T480,390 T430,300 T420,220 T450,190 Z" fill="#ECE6DD" opacity="0.4" /> <!-- Africa -->
+                <path d="M600,100 Q680,80 750,90 T850,120 T900,150 T880,230 T800,270 T720,290 T640,250 T620,180 T600,100 Z" fill="#ECE6DD" opacity="0.4" /> <!-- Asia -->
+                <path d="M780,300 Q830,310 860,340 T840,400 T780,370 T740,330 T780,300 Z" fill="#ECE6DD" opacity="0.4" /> <!-- Australia -->
+                <path d="M495,140 Q498,138 500,140 T502,143 Z" fill="#ECE6DD" opacity="0.4" /> <!-- UK -->
+
+                <!-- Pulsing Boutique Locations -->
+                <!-- Delhi: x=690, y=210 -->
+                <g class="map-marker" id="marker-delhi" data-target="delhi">
+                  <circle cx="690" cy="210" r="18" class="marker-pulse" />
+                  <circle cx="690" cy="210" r="5" class="marker-dot" />
+                </g>
+                
+                <!-- London: x=495, y=140 -->
+                <g class="map-marker" id="marker-london" data-target="london">
+                  <circle cx="495" cy="140" r="18" class="marker-pulse" />
+                  <circle cx="495" cy="140" r="5" class="marker-dot" />
+                </g>
+
+                <!-- New York: x=280, y=160 -->
+                <g class="map-marker" id="marker-newyork" data-target="newyork">
+                  <circle cx="280" cy="160" r="18" class="marker-pulse" />
+                  <circle cx="280" cy="160" r="5" class="marker-dot" />
+                </g>
+
+                <!-- Dubai: x=615, y=220 -->
+                <g class="map-marker" id="marker-dubai" data-target="dubai">
+                  <circle cx="615" cy="220" r="18" class="marker-pulse" />
+                  <circle cx="615" cy="220" r="5" class="marker-dot" />
+                </g>
+              </svg>
+
+              <!-- Floating Map Overlay Card -->
+              <div class="map-info-popup" id="map-popup">
+                <h4 class="popup-title">DELHI FLAGSHIP</h4>
+                <p class="popup-address">Couture Mansion, Mehrauli</p>
+                <div class="popup-meta">
+                  <span><i class="fa-solid fa-clock"></i> Fitting Salon Open</span>
+                  <span><i class="fa-solid fa-plane"></i> Shipping: Global 3-Day</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram Gallery (Luxury Masonry) -->
+    <section class="instagram-section" id="instagram-gallery">
+      <div class="section-container">
+        <div class="instagram-header scroll-reveal">
+          <div class="instagram-header-left">
+            <span class="section-tag">THE HOUSE DIARY</span>
+            <h2 class="section-title">Moments of <em>Heritage</em></h2>
+          </div>
+          <a href="#" class="instagram-handle animated-underline">@kalamandircouture</a>
+        </div>
+
+        <div class="instagram-masonry">
+          <div class="masonry-item item-vertical scroll-reveal">
+            <div class="masonry-img-wrap">
+              <img src="assets/hero_bridal.png" alt="Instagram 1" class="masonry-img lazy-img">
+              <div class="masonry-hover">
+                <i class="fab fa-instagram"></i>
+                <span>Explore Silhouette</span>
+              </div>
+            </div>
+          </div>
+          <div class="masonry-item item-horizontal scroll-reveal">
+            <div class="masonry-img-wrap">
+              <img src="assets/grid_sarees.png" alt="Instagram 2" class="masonry-img lazy-img">
+              <div class="masonry-hover">
+                <i class="fab fa-instagram"></i>
+                <span>Explore Silhouette</span>
+              </div>
+            </div>
+          </div>
+          <div class="masonry-item scroll-reveal">
+            <div class="masonry-img-wrap">
+              <img src="assets/grid_bridal.png" alt="Instagram 3" class="masonry-img lazy-img">
+              <div class="masonry-hover">
+                <i class="fab fa-instagram"></i>
+                <span>Explore Silhouette</span>
+              </div>
+            </div>
+          </div>
+          <div class="masonry-item scroll-reveal">
+            <div class="masonry-img-wrap">
+              <img src="assets/grid_designer.png" alt="Instagram 4" class="masonry-img lazy-img">
+              <div class="masonry-hover">
+                <i class="fab fa-instagram"></i>
+                <span>Explore Silhouette</span>
+              </div>
+            </div>
+          </div>
+          <div class="masonry-item item-vertical scroll-reveal">
+            <div class="masonry-img-wrap">
+              <img src="assets/grid_indowestern.png" alt="Instagram 5" class="masonry-img lazy-img">
+              <div class="masonry-hover">
+                <i class="fab fa-instagram"></i>
+                <span>Explore Silhouette</span>
+              </div>
+            </div>
+          </div>
+          <div class="masonry-item scroll-reveal">
+            <div class="masonry-img-wrap">
+              <img src="assets/story_bridal.png" alt="Instagram 6" class="masonry-img lazy-img">
+              <div class="masonry-hover">
+                <i class="fab fa-instagram"></i>
+                <span>Explore Silhouette</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="section-container">
+        <div class="testimonials-header scroll-reveal">
+          <span class="section-tag">TESTIMONIALS</span>
+          <h2 class="section-title">The Brides of <em>Kalamandir</em></h2>
+        </div>
+
+        <div class="testimonials-slider-container scroll-reveal">
+          <div class="quote-giant-mark">“</div>
+          
+          <div class="testimonials-wrapper">
+            <div class="testimonial-slide active">
+              <p class="testimonial-quote">"Wearing a Kalamandir lehenga on my wedding day was like wearing an heirloom of fine art. The weight of the handloom silk, the intricate gold zardozi stitching, and the personalized design consultation in Mayfair made the entire journey absolute luxury."</p>
+              <div class="testimonial-author">
+                <span class="author-name">Meera Malhotra</span>
+                <span class="author-location">London, UK</span>
+              </div>
+            </div>
+
+            <div class="testimonial-slide">
+              <p class="testimonial-quote">"I requested a customized Indo-Western gown for my reception in New York. The atelier sketched three designs virtually, sent handloom fabric swatches in temperature-controlled boxes, and delivered a gown that felt sculpted directly onto my skin. An incomparable experience."</p>
+              <div class="testimonial-author">
+                <span class="author-name">Priyal Shah</span>
+                <span class="author-location">New York, USA</span>
+              </div>
+            </div>
+
+            <div class="testimonial-slide">
+              <p class="testimonial-quote">"The heritage Banarasi saree I commissioned for my daughter's wedding is a marvel. Generation of weavers worked on it, and you can feel that soul. Kalamandir does not sell fashion; they preserve the heritage of our ancestors."</p>
+              <div class="testimonial-author">
+                <span class="author-name">Aishwarya Rao</span>
+                <span class="author-location">Mumbai, India</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonials-nav">
+            <button class="test-nav-btn prev-btn" id="test-prev" aria-label="Previous testimonial"><i class="fa-solid fa-arrow-left"></i></button>
+            <div class="test-dots" id="test-dots">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <button class="test-nav-btn next-btn" id="test-next" aria-label="Next testimonial"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury Consultation Form CTA Section -->
+    <section class="cta-section" id="consultation">
+      <div class="cta-bg-overlay"></div>
+      <div class="section-container cta-container">
+        <div class="cta-grid">
+          <div class="cta-text scroll-reveal">
+            <span class="cta-tag">THE BESPOKE EXPERIENCE</span>
+            <h2 class="cta-heading">Commission Your Heirloom</h2>
+            <p class="cta-desc">Atelier consultations are arranged by private invite or online booking. Fill in the form to secure a consultation session with our design directors, in person or virtually.</p>
+            
+            <div class="cta-info-channels">
+              <div class="channel-item">
+                <span class="channel-label">General & Press Inquiries</span>
+                <a href="mailto:house@kalamandircouture.com" class="channel-link animated-underline">house@kalamandircouture.com</a>
+              </div>
+              <div class="channel-item">
+                <span class="channel-label">Private Atelier Liaison</span>
+                <a href="tel:+91114598000" class="channel-link animated-underline">+91 11 4598 0000</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-form-column scroll-reveal">
+            <form class="luxury-form" id="consultation-form" onsubmit="event.preventDefault(); alert('Thank you. A private client advisor will contact you within 24 hours.');">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="user-name" class="form-label">Full Name</label>
+                  <input type="text" id="user-name" class="form-input" placeholder="Meera Malhotra" required>
+                </div>
+              </div>
+              
+              <div class="form-row split-row">
+                <div class="form-group">
+                  <label for="user-email" class="form-label">Email Address</label>
+                  <input type="email" id="user-email" class="form-input" placeholder="meera@domain.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="user-phone" class="form-label">Phone Number</label>
+                  <input type="tel" id="user-phone" class="form-input" placeholder="+44 7700 900077" required>
+                </div>
+              </div>
+
+              <div class="form-row split-row">
+                <div class="form-group">
+                  <label for="consultation-type" class="form-label">Consultation Type</label>
+                  <select id="consultation-type" class="form-input form-select" required>
+                    <option value="" disabled selected>Select service</option>
+                    <option value="bridal">Bespoke Bridal Couture</option>
+                    <option value="saree">Heritage Banarasi Commission</option>
+                    <option value="contemporary">Contemporary Indo-Western</option>
+                    <option value="general">Seasonal Portfolio Preview</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="consultation-method" class="form-label">Preferred Medium</label>
+                  <select id="consultation-method" class="form-input form-select" required>
+                    <option value="virtual" selected>Virtual Video Salon</option>
+                    <option value="delhi">In-person Atelier (Delhi)</option>
+                    <option value="london">In-person Suite (London Mayfair)</option>
+                    <option value="dubai">In-person Boutique (Dubai)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="user-notes" class="form-label">Atelier Notes & Requests</label>
+                  <textarea id="user-notes" class="form-input form-textarea" rows="4" placeholder="Tell us about your wedding date, silhouette preferences, or specific design inquiries..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-action">
+                <button type="submit" class="magnetic-btn main-btn gold-btn submit-btn">
+                  <span>Submit Bespoke Request</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="main-footer">
+    <div class="section-container footer-container">
+      <div class="footer-top">
+        <div class="footer-brand-column">
+          <a href="#" class="footer-logo">
+            <div class="footer-logo-wrap">
+              <img src="assets/logo.png" alt="Kalamandir Logo" class="footer-logo-img">
+            </div>
+            <div class="logo-main">KALAMANDIR</div>
+            <div class="logo-sub">COUTURE</div>
+          </a>
+          <p class="footer-tagline">Preserving Indian craft heritage, dressing the dreams of tomorrow.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links-column">
+          <h4 class="footer-column-title">The Collections</h4>
+          <ul class="footer-links-list">
+            <li><a href="#collections" class="animated-underline">Imperial Bridal Edit</a></li>
+            <li><a href="#collections" class="animated-underline">Heritage Handlooms</a></li>
+            <li><a href="#collections" class="animated-underline">Contemporary Drapes</a></li>
+            <li><a href="#collections" class="animated-underline">Indo-Western Tailored</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-column">
+          <h4 class="footer-column-title">The House</h4>
+          <ul class="footer-links-list">
+            <li><a href="#heritage" class="animated-underline">Our Generational Weavers</a></li>
+            <li><a href="#heritage" class="animated-underline">Atelier Craftsmanship</a></li>
+            <li><a href="#bridal-story" class="animated-underline">Chronicles of Couture</a></li>
+            <li><a href="#shipping" class="animated-underline">Boutiques & Locations</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-column">
+          <h4 class="footer-column-title">Client Services</h4>
+          <ul class="footer-links-list">
+            <li><a href="#consultation" class="animated-underline">Private Bespoke Bookings</a></li>
+            <li><a href="#shipping" class="animated-underline">Worldwide White-Glove Shipping</a></li>
+            <li><a href="#consultation" class="animated-underline">Care & Preservation Guide</a></li>
+            <li><a href="#" class="animated-underline">Atelier Private Line</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Kalamandir Couture House. All rights reserved. Crafted by generational hands.</p>
+        <div class="footer-legal-links">
+          <a href="#" class="animated-underline">Privacy Policy</a>
+          <a href="#" class="animated-underline">Terms of Service</a>
+          <a href="#" class="animated-underline">Accessibility Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbot Toggle Button -->
+  <button class="chatbot-toggle" id="chatbot-toggle-btn" aria-label="Open Atelier Assistant">
+    <div class="chatbot-icon-wrap">
+      <i class="fa-solid fa-comment-dots"></i>
+    </div>
+    <span class="chatbot-label">Atelier Assistant</span>
+    <span class="chatbot-pulse"></span>
+  </button>
+
+  <!-- Chatbot Popup Window -->
+  <div class="chatbot-window" id="chatbot-window">
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <div class="chatbot-avatar">K</div>
+        <div>
+          <h4 class="chatbot-header-title">Atelier Assistant</h4>
+          <span class="chatbot-status"><span class="status-dot"></span> Online</span>
+        </div>
+      </div>
+      <button class="chatbot-close-btn" id="chatbot-close-btn" aria-label="Close Chat">&times;</button>
+    </div>
+    
+    <div class="chatbot-messages" id="chatbot-messages">
+      <!-- Populated dynamically by app.js -->
+    </div>
+    
+    <div class="chatbot-input-area">
+      <input type="text" class="chatbot-input" id="chatbot-input-field" placeholder="Ask about bridal, consultations, shipping..." aria-label="Type message">
+      <button class="chatbot-send-btn" id="chatbot-send-btn" aria-label="Send Message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Three.js WebGL Library for luxury 3D animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="app.js?v=3.1" defer></script>
+</body>
+</html>
