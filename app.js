@@ -1084,11 +1084,277 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* -------------------------------------------------------------
+   * 15. HERITAGE AUDIO GUIDE
+   * ------------------------------------------------------------- */
+  function initHeritageAudio() {
+    const playBtn = document.getElementById('audio-play-btn');
+    const visualizer = document.getElementById('audio-visualizer');
+    
+    if (!playBtn || !visualizer) return;
+
+    // Use a clean, public Indian ambient Santoor track (copyright free)
+    const audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3');
+    audio.loop = true;
+    audio.volume = 0.35;
+
+    let isPlaying = false;
+
+    playBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+          visualizer.classList.add('playing');
+        }).catch(err => {
+          console.error("Audio playback error:", err);
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        visualizer.classList.remove('playing');
+      }
+    });
+  }
+
+  /* -------------------------------------------------------------
+   * 16. ATELIER OUTFIT BUILDER
+   * ------------------------------------------------------------- */
+  function initOutfitBuilder() {
+    const swatches = document.querySelectorAll('.swatch-btn');
+    
+    swatches.forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        const parent = swatch.parentElement;
+        const targetLayerId = parent.getAttribute('data-target'); // 'lehenga', 'blouse', 'dupatta'
+        const color = swatch.getAttribute('data-color');
+        const name = swatch.getAttribute('data-name');
+        
+        // 1. Remove active class from sibling swatches
+        parent.querySelectorAll('.swatch-btn').forEach(btn => btn.classList.remove('active'));
+        
+        // 2. Add active class to clicked swatch
+        swatch.classList.add('active');
+        
+        // 3. Update mannequin SVG path fill color
+        const path = document.getElementById(`layer-${targetLayerId}`);
+        if (path) {
+          path.setAttribute('fill', color);
+        }
+        
+        // 4. Update group title swatch text
+        const textLabel = document.getElementById(`txt-${targetLayerId}`);
+        if (textLabel) {
+          textLabel.textContent = name;
+        }
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------
+   * 17. MULTI-STEP CONSULTATION QUESTIONNAIRE
+   * ------------------------------------------------------------- */
+  function initCoutureQuestionnaire() {
+    const form = document.getElementById('consultation-form');
+    if (!form) return;
+
+    const steps = form.querySelectorAll('.questionnaire-step');
+    const progressBar = document.getElementById('questionnaire-progress');
+    const nextButtons = form.querySelectorAll('.step-next-btn');
+    const prevButtons = form.querySelectorAll('.step-prev-btn');
+
+    let currentStep = 1;
+    const totalSteps = steps.length; // 5 steps
+
+    // 1. Swatch Card selection clicks for Step 1 and Step 2
+    steps.forEach(step => {
+      const options = step.querySelectorAll('.form-card-option');
+      options.forEach(opt => {
+        opt.addEventListener('click', () => {
+          options.forEach(o => o.classList.remove('active'));
+          opt.classList.add('active');
+
+          const val = opt.getAttribute('data-value');
+          // Find hidden input inside this step and update it
+          const hiddenInput = step.querySelector('input[type="hidden"]');
+          if (hiddenInput) {
+            hiddenInput.value = val;
+          }
+        });
+      });
+    });
+
+    // 2. Next Button Clicks
+    nextButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Validate inputs in the current step before proceeding
+        const activeStepEl = form.querySelector(`.questionnaire-step[data-step="${currentStep}"]`);
+        const inputs = activeStepEl.querySelectorAll('input[required], select[required], textarea[required]');
+        
+        let isValid = true;
+        inputs.forEach(input => {
+          if (!input.value.trim()) {
+            input.reportValidity();
+            isValid = false;
+          }
+        });
+
+        if (!isValid) return;
+
+        if (currentStep < totalSteps) {
+          currentStep++;
+          updateSteps();
+        }
+      });
+    });
+
+    // 3. Prev Button Clicks
+    prevButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (currentStep > 1) {
+          currentStep--;
+          updateSteps();
+        }
+      });
+    });
+
+    // 4. Update Step UI and Progress Bar
+    function updateSteps() {
+      // Toggle active step class
+      steps.forEach(step => {
+        const stepNum = parseInt(step.getAttribute('data-step'));
+        if (stepNum === currentStep) {
+          step.classList.add('active');
+        } else {
+          step.classList.remove('active');
+        }
+      });
+
+      // Update progress bar fill width percentage
+      const percent = (currentStep / totalSteps) * 100;
+      if (progressBar) {
+        progressBar.style.width = percent + '%';
+      }
+
+      // If we reach Step 5 (Summary), compile profile data
+      if (currentStep === 5) {
+        compileProfileSummary();
+      }
+    }
+
+    // 5. Compile Selection Data into Final Summary
+    function compileProfileSummary() {
+      const segmentType = document.getElementById('consultation-type').value;
+      const palette = document.getElementById('color-palette').value;
+      const methodSelect = document.getElementById('consultation-method');
+      const methodLabel = methodSelect.options[methodSelect.selectedIndex].text;
+      const embroiderySelect = document.getElementById('embroidery-detail');
+      const embroideryLabel = embroiderySelect.options[embroiderySelect.selectedIndex].text;
+      const name = document.getElementById('user-name').value || "Client Liaison";
+
+      // Map segments to readable text
+      const segmentMap = {
+        bridal: "Bridal Lehenga Couture",
+        saree: "Heritage Banarasi Saree",
+        contemporary: "Contemporary Indo-Western",
+        general: "Seasonal Portfolio Preview"
+      };
+
+      document.getElementById('summary-type').textContent = segmentMap[segmentType] || segmentType;
+      document.getElementById('summary-palette').textContent = palette;
+      document.getElementById('summary-method').textContent = methodLabel;
+      document.getElementById('summary-embroidery').textContent = embroideryLabel;
+      document.getElementById('summary-name').textContent = name;
+    }
+  }
+
+  /* -------------------------------------------------------------
+   * 18. INTERACTIVE CRAFT MAGNIFYING LOUPE
+   * ------------------------------------------------------------- */
+  function initMagnifyingLoupe() {
+    const containers = document.querySelectorAll('.loupe-container');
+    
+    containers.forEach(container => {
+      const glass = container.querySelector('.magnifying-glass');
+      const img = container.querySelector('.loupe-target');
+      
+      if (!glass || !img) return;
+      
+      // Update background details helper
+      function syncSize() {
+        glass.style.backgroundImage = `url('${img.src}')`;
+        glass.style.backgroundSize = `${img.width * 2}px ${img.height * 2}px`;
+      }
+
+      // Pre-set background image on lens
+      if (img.complete) {
+        syncSize();
+      } else {
+        img.addEventListener('load', syncSize);
+      }
+      
+      // Handle screen resizing
+      window.addEventListener('resize', syncSize);
+      
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        
+        // Calculate page coordinates relative to container
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        // Position glass
+        glass.style.left = x + 'px';
+        glass.style.top = y + 'px';
+        
+        // Offset background position to align magnifying display
+        // Since backgroundSize is 2x, backgroundPosition shifts by 2x coordinates
+        const bgX = (x / rect.width) * 100;
+        const bgY = (y / rect.height) * 100;
+        
+        glass.style.backgroundPosition = `${bgX}% ${bgY}%`;
+      });
+      
+      // Touch support for mobile dragging
+      container.addEventListener('touchmove', (e) => {
+        const rect = container.getBoundingClientRect();
+        const touch = e.touches[0];
+        
+        const x = touch.clientX - rect.left;
+        const y = touch.clientY - rect.top;
+        
+        // Constrain coordinates within bounds on touch
+        if (x < 0 || x > rect.width || y < 0 || y > rect.height) {
+          glass.style.opacity = '0';
+          return;
+        }
+        
+        glass.style.opacity = '1';
+        glass.style.left = x + 'px';
+        glass.style.top = y + 'px';
+        
+        const bgX = (x / rect.width) * 100;
+        const bgY = (y / rect.height) * 100;
+        
+        glass.style.backgroundPosition = `${bgX}% ${bgY}%`;
+      }, { passive: true });
+      
+      container.addEventListener('touchend', () => {
+        glass.style.opacity = '0';
+      });
+    });
+  }
+
   // Initialize Luxury Features
   initHero3D();
   init3DCardTilt();
   init3DDragCarousel();
   initCoutureChatbot();
+  initHeritageAudio();
+  initOutfitBuilder();
+  initCoutureQuestionnaire();
+  initMagnifyingLoupe();
 
 });
 

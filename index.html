@@ -16,7 +16,7 @@
   <!-- FontAwesome for minimal luxury icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <link rel="stylesheet" href="style-v3.css?v=3.4">
+  <link rel="stylesheet" href="style-v3.css?v=4.0">
 </head>
 <body>
 
@@ -362,6 +362,93 @@
       </div>
     </section>
 
+    <!-- Atelier Outfit Builder Section -->
+    <section class="builder-section" id="outfit-builder">
+      <div class="section-container">
+        <div class="builder-header scroll-reveal">
+          <span class="section-tag">ATELIER EXPERIENCE</span>
+          <h2 class="section-title">Couture Outfit <em>Builder</em></h2>
+        </div>
+
+        <div class="builder-layout scroll-reveal">
+          <!-- Left: Mannequin Canvas -->
+          <div class="builder-canvas-column">
+            <div class="builder-canvas-frame">
+              <svg class="mannequin-svg" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+                <!-- Decorative background elements -->
+                <line x1="150" y1="20" x2="150" y2="480" stroke="rgba(176,141,87,0.15)" stroke-width="1" stroke-dasharray="4 4" />
+                <circle cx="150" cy="220" r="140" fill="none" stroke="rgba(176,141,87,0.08)" stroke-width="1" />
+                
+                <!-- Mannequin Stand -->
+                <path d="M148 380 L152 380 L152 480 L148 480 Z" fill="#b08d57" opacity="0.3" />
+                <path d="M110 480 L190 480 L170 472 L130 472 Z" fill="#b08d57" opacity="0.4" />
+                
+                <!-- Mannequin Base Body (Light grey silhouette) -->
+                <path id="mannequin-body" d="M150 70 C140 70 134 85 134 95 C134 105 142 110 142 120 C142 135 125 155 125 185 C125 210 138 280 138 315 C138 340 128 355 128 380 L172 380 C172 355 162 340 162 315 C162 280 175 210 175 185 C175 155 158 135 158 120 C158 110 166 105 166 95 C166 85 160 70 150 70 Z" fill="#e0dacb" />
+                
+                <!-- Layer 1: Lehenga Skirt -->
+                <path id="layer-lehenga" d="M136 240 L164 240 C178 300 215 365 225 390 L75 390 C85 365 122 300 136 240 Z" fill="#901A1E" transition="fill 0.5s ease" />
+                <!-- Gold pattern on Lehenga -->
+                <path d="M136 240 L164 240 M110 320 L190 320 M85 370 L215 370" stroke="rgba(255,215,0,0.4)" stroke-width="1.5" stroke-dasharray="2 6" />
+                
+                <!-- Layer 2: Blouse -->
+                <path id="layer-blouse" d="M134 140 C130 155 130 170 130 185 C130 195 138 200 150 200 C162 200 170 195 170 185 C170 170 170 155 166 140 Z" fill="#E1A95F" transition="fill 0.5s ease" />
+                
+                <!-- Layer 3: Dupatta drape -->
+                <path id="layer-dupatta" d="M125 140 C110 180 125 240 115 310 C108 360 85 370 80 395 C92 395 132 300 132 200 Z" fill="rgba(176,141,87,0.7)" transition="fill 0.5s ease" />
+                
+                <!-- Neck/Collar details -->
+                <path d="M142 120 C146 125 154 125 158 120" stroke="rgba(176,141,87,0.4)" stroke-width="1" fill="none" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: Controls -->
+          <div class="builder-controls-column">
+            <!-- Skirt Color Selector -->
+            <div class="builder-control-group">
+              <h4 class="builder-group-title">1. Select Lehenga Silk (<span id="txt-lehenga">Crimson Velvet</span>)</h4>
+              <div class="builder-swatches" data-target="lehenga">
+                <button class="swatch-btn active" data-color="#901A1E" data-name="Crimson Velvet" style="background-color: #901A1E;"></button>
+                <button class="swatch-btn" data-color="#1B4D3E" data-name="Emerald Silk" style="background-color: #1B4D3E;"></button>
+                <button class="swatch-btn" data-color="#0F2C59" data-name="Royal Indigo" style="background-color: #0F2C59;"></button>
+                <button class="swatch-btn" data-color="#FBFBFA" data-name="Ivory Satin" style="background-color: #FBFBFA; border: 1px solid rgba(176,141,87,0.3);"></button>
+              </div>
+            </div>
+
+            <!-- Blouse Color Selector -->
+            <div class="builder-control-group">
+              <h4 class="builder-group-title">2. Select Blouse Brocade (<span id="txt-blouse">Antique Gold</span>)</h4>
+              <div class="builder-swatches" data-target="blouse">
+                <button class="swatch-btn active" data-color="#E1A95F" data-name="Antique Gold" style="background-color: #E1A95F;"></button>
+                <button class="swatch-btn" data-color="#901A1E" data-name="Crimson Velvet" style="background-color: #901A1E;"></button>
+                <button class="swatch-btn" data-color="#1B4D3E" data-name="Emerald Silk" style="background-color: #1B4D3E;"></button>
+                <button class="swatch-btn" data-color="#FBFBFA" data-name="Ivory Satin" style="background-color: #FBFBFA; border: 1px solid rgba(176,141,87,0.3);"></button>
+              </div>
+            </div>
+
+            <!-- Dupatta Color Selector -->
+            <div class="builder-control-group">
+              <h4 class="builder-group-title">3. Select Dupatta Net (<span id="txt-dupatta">Muted Ochre</span>)</h4>
+              <div class="builder-swatches" data-target="dupatta">
+                <button class="swatch-btn active" data-color="rgba(176,141,87,0.7)" data-name="Muted Ochre" style="background-color: rgba(176,141,87,0.75);"></button>
+                <button class="swatch-btn" data-color="rgba(144,26,30,0.7)" data-name="Crimson Veil" style="background-color: rgba(144,26,30,0.75);"></button>
+                <button class="swatch-btn" data-color="rgba(27,77,62,0.7)" data-name="Emerald Veil" style="background-color: rgba(27,77,62,0.75);"></button>
+                <button class="swatch-btn" data-color="rgba(251,251,250,0.7)" data-name="Ivory Veil" style="background-color: rgba(251,251,250,0.75); border: 1px solid rgba(176,141,87,0.3);"></button>
+              </div>
+            </div>
+
+            <div class="builder-summary-card">
+              <p class="builder-summary-text">Your selected combination represents a hand-tailored custom ensemble. Share this composition during your video call.</p>
+              <a href="#consultation" class="magnetic-btn main-btn outline-btn gold-hover-btn" style="width: 100%; text-align: center;">
+                <span>Book Bespoke Consultation</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Craftsmanship Detail Section -->
     <section class="heritage-section" id="heritage">
       <div class="section-container">
@@ -371,14 +458,35 @@
         </div>
 
         <div class="heritage-quote-row scroll-reveal">
-          <p class="heritage-quote">"True luxury is not defined by machines; it is the imprint of human breath, devotion, and patience woven directly into the fabric of time."</p>
+          <div class="heritage-quote-col">
+            <p class="heritage-quote">"True luxury is not defined by machines; it is the imprint of human breath, devotion, and patience woven directly into the fabric of time."</p>
+          </div>
+          <div class="audio-guide-col">
+            <div class="audio-guide-card">
+              <button class="audio-play-btn" id="audio-play-btn" aria-label="Play Heritage Audio">
+                <i class="fa-solid fa-play"></i>
+              </button>
+              <div class="audio-track-info">
+                <span class="audio-track-title">Sound of the Looms</span>
+                <span class="audio-track-artist">Santoor & Ambient Flute Session</span>
+                <div class="audio-visualizer" id="audio-visualizer">
+                  <div class="visualizer-bar"></div>
+                  <div class="visualizer-bar"></div>
+                  <div class="visualizer-bar"></div>
+                  <div class="visualizer-bar"></div>
+                  <div class="visualizer-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="crafts-grid">
           <!-- Fabric detail -->
           <div class="craft-card scroll-reveal">
-            <div class="craft-img-wrap">
-              <img src="assets/craft_fabric.png" alt="Weaving loom close-up" class="craft-img lazy-img">
+            <div class="craft-img-wrap loupe-container">
+              <img src="assets/craft_fabric.png" alt="Weaving loom close-up" class="craft-img lazy-img loupe-target">
+              <div class="magnifying-glass"></div>
             </div>
             <div class="craft-text">
               <h3 class="craft-card-title">Handwoven Heritage</h3>
@@ -388,8 +496,9 @@
 
           <!-- Embroidery detail -->
           <div class="craft-card scroll-reveal">
-            <div class="craft-img-wrap">
-              <img src="assets/craft_embroidery.png" alt="Zardozi Embroidery" class="craft-img lazy-img">
+            <div class="craft-img-wrap loupe-container">
+              <img src="assets/craft_embroidery.png" alt="Zardozi Embroidery" class="craft-img lazy-img loupe-target">
+              <div class="magnifying-glass"></div>
             </div>
             <div class="craft-text">
               <h3 class="craft-card-title">Traditional Zardozi</h3>
@@ -630,37 +739,71 @@
           </div>
 
           <div class="cta-form-column scroll-reveal">
-            <form class="luxury-form" id="consultation-form" onsubmit="event.preventDefault(); alert('Thank you. A private client advisor will contact you within 24 hours.');">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="user-name" class="form-label">Full Name</label>
-                  <input type="text" id="user-name" class="form-input" placeholder="Meera Malhotra" required>
-                </div>
+            <!-- Luxury Progress Track -->
+            <div class="questionnaire-progress-container">
+              <span class="progress-label">Atelier Styling Profile Completion</span>
+              <div class="form-progress-bar">
+                <div class="progress-fill" id="questionnaire-progress" style="width: 25%;"></div>
               </div>
+            </div>
+
+            <form class="luxury-form" id="consultation-form" onsubmit="event.preventDefault(); alert('Thank you. Your bespoke couture profile has been compiled. A private advisor will contact you within 24 hours.');">
               
-              <div class="form-row split-row">
-                <div class="form-group">
-                  <label for="user-email" class="form-label">Email Address</label>
-                  <input type="email" id="user-email" class="form-input" placeholder="meera@domain.com" required>
+              <!-- Step 1: Silhouette Selection -->
+              <div class="questionnaire-step active" data-step="1">
+                <h3 class="step-title">1. Select Silhouette Segment</h3>
+                <div class="card-options-grid">
+                  <div class="form-card-option active" data-value="bridal">
+                    <span class="option-icon"><i class="fa-solid fa-gem"></i></span>
+                    <span class="option-name">Bridal Lehenga</span>
+                  </div>
+                  <div class="form-card-option" data-value="saree">
+                    <span class="option-icon"><i class="fa-solid fa-scroll"></i></span>
+                    <span class="option-name">Classic Silk Saree</span>
+                  </div>
+                  <div class="form-card-option" data-value="contemporary">
+                    <span class="option-icon"><i class="fa-solid fa-compass-drafting"></i></span>
+                    <span class="option-name">Contemporary Gown</span>
+                  </div>
+                  <div class="form-card-option" data-value="general">
+                    <span class="option-icon"><i class="fa-solid fa-leaf"></i></span>
+                    <span class="option-name">Seasonal Preview</span>
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label for="user-phone" class="form-label">Phone Number</label>
-                  <input type="tel" id="user-phone" class="form-input" placeholder="+44 7700 900077" required>
+                <input type="hidden" id="consultation-type" value="bridal" required>
+                
+                <div class="step-nav">
+                  <div></div> <!-- Spacer -->
+                  <button type="button" class="step-next-btn main-btn outline-btn gold-hover-btn">
+                    <span>Continue</span>
+                  </button>
                 </div>
               </div>
 
-              <div class="form-row split-row">
-                <div class="form-group">
-                  <label for="consultation-type" class="form-label">Consultation Type</label>
-                  <select id="consultation-type" class="form-input form-select" required>
-                    <option value="" disabled selected>Select service</option>
-                    <option value="bridal">Bespoke Bridal Couture</option>
-                    <option value="saree">Heritage Banarasi Commission</option>
-                    <option value="contemporary">Contemporary Indo-Western</option>
-                    <option value="general">Seasonal Portfolio Preview</option>
-                  </select>
+              <!-- Step 2: Color Palette & Medium -->
+              <div class="questionnaire-step" data-step="2">
+                <h3 class="step-title">2. Preferred Color Palette</h3>
+                <div class="card-options-grid">
+                  <div class="form-card-option active" data-value="Crimson Red">
+                    <span class="option-swatch" style="background-color: #901A1E;"></span>
+                    <span class="option-name">Traditional Red</span>
+                  </div>
+                  <div class="form-card-option" data-value="Emerald Silk">
+                    <span class="option-swatch" style="background-color: #1B4D3E;"></span>
+                    <span class="option-name">Royal Emerald</span>
+                  </div>
+                  <div class="form-card-option" data-value="Ivory Satin">
+                    <span class="option-swatch" style="background-color: #FBFBFA; border: 1px solid rgba(176,141,87,0.3);"></span>
+                    <span class="option-name">Pastel Ivory</span>
+                  </div>
+                  <div class="form-card-option" data-value="Antique Gold">
+                    <span class="option-swatch" style="background-color: #E1A95F;"></span>
+                    <span class="option-name">Antique Gold</span>
+                  </div>
                 </div>
-                <div class="form-group">
+                <input type="hidden" id="color-palette" value="Crimson Red" required>
+
+                <div class="form-group" style="margin-top: 1.5rem;">
                   <label for="consultation-method" class="form-label">Preferred Medium</label>
                   <select id="consultation-method" class="form-input form-select" required>
                     <option value="virtual" selected>Virtual Video Salon</option>
@@ -669,20 +812,92 @@
                     <option value="dubai">In-person Boutique (Dubai)</option>
                   </select>
                 </div>
-              </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="user-notes" class="form-label">Atelier Notes & Requests</label>
-                  <textarea id="user-notes" class="form-input form-textarea" rows="4" placeholder="Tell us about your wedding date, silhouette preferences, or specific design inquiries..."></textarea>
+                <div class="step-nav">
+                  <button type="button" class="step-prev-btn main-btn outline-btn plain-btn">
+                    <span>Back</span>
+                  </button>
+                  <button type="button" class="step-next-btn main-btn outline-btn gold-hover-btn">
+                    <span>Continue</span>
+                  </button>
                 </div>
               </div>
 
-              <div class="form-action">
-                <button type="submit" class="magnetic-btn main-btn gold-btn submit-btn">
-                  <span>Submit Bespoke Request</span>
-                </button>
+              <!-- Step 3: Detail Level & Notes -->
+              <div class="questionnaire-step" data-step="3">
+                <h3 class="step-title">3. Specify Atelier Details</h3>
+                <div class="form-group">
+                  <label for="embroidery-detail" class="form-label">Embroidery Density</label>
+                  <select id="embroidery-detail" class="form-input form-select">
+                    <option value="heavy" selected>Heavy Zardozi (Bridal Signature)</option>
+                    <option value="medium">Medium Gold Threadwork</option>
+                    <option value="light">Minimalist Silk Weaves</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-top: 1.25rem;">
+                  <label for="user-notes" class="form-label">Atelier Notes & Wedding Dates</label>
+                  <textarea id="user-notes" class="form-input form-textarea" rows="3" placeholder="Tell us about your wedding date, silhouette preferences, or specific design inquiries..."></textarea>
+                </div>
+
+                <div class="step-nav">
+                  <button type="button" class="step-prev-btn main-btn outline-btn plain-btn">
+                    <span>Back</span>
+                  </button>
+                  <button type="button" class="step-next-btn main-btn outline-btn gold-hover-btn">
+                    <span>Continue</span>
+                  </button>
+                </div>
               </div>
+
+              <!-- Step 4: Contact Liaison -->
+              <div class="questionnaire-step" data-step="4">
+                <h3 class="step-title">4. Private Liaison Information</h3>
+                <div class="form-group">
+                  <label for="user-name" class="form-label">Full Name</label>
+                  <input type="text" id="user-name" class="form-input" placeholder="Meera Malhotra" required>
+                </div>
+                <div class="form-row split-row" style="margin-top: 1.25rem;">
+                  <div class="form-group">
+                    <label for="user-email" class="form-label">Email Address</label>
+                    <input type="email" id="user-email" class="form-input" placeholder="meera@domain.com" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="user-phone" class="form-label">Phone Number</label>
+                    <input type="tel" id="user-phone" class="form-input" placeholder="+44 7700 900077" required>
+                  </div>
+                </div>
+
+                <div class="step-nav">
+                  <button type="button" class="step-prev-btn main-btn outline-btn plain-btn">
+                    <span>Back</span>
+                  </button>
+                  <button type="button" class="step-next-btn main-btn outline-btn gold-hover-btn">
+                    <span>Compile Profile</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 5: Profile Summary -->
+              <div class="questionnaire-step" data-step="5">
+                <h3 class="step-title">Review Couture Profile</h3>
+                <div class="profile-summary-box">
+                  <div class="summary-line"><strong>Couture Type:</strong> <span id="summary-type">Bridal Lehenga</span></div>
+                  <div class="summary-line"><strong>Palette:</strong> <span id="summary-palette">Traditional Red</span></div>
+                  <div class="summary-line"><strong>Medium:</strong> <span id="summary-method">Virtual Video Salon</span></div>
+                  <div class="summary-line"><strong>Work Detail:</strong> <span id="summary-embroidery">Heavy Zardozi</span></div>
+                  <div class="summary-line"><strong>Client Name:</strong> <span id="summary-name">-</span></div>
+                </div>
+
+                <div class="step-nav">
+                  <button type="button" class="step-prev-btn main-btn outline-btn plain-btn">
+                    <span>Back</span>
+                  </button>
+                  <button type="submit" class="magnetic-btn main-btn gold-btn submit-btn">
+                    <span>Request Invitation</span>
+                  </button>
+                </div>
+              </div>
+
             </form>
           </div>
         </div>
@@ -789,6 +1004,6 @@
 
   <!-- Three.js WebGL Library for luxury 3D animations -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="app.js?v=3.2" defer></script>
+  <script src="app.js?v=4.0" defer></script>
 </body>
 </html>
