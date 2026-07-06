@@ -16,7 +16,7 @@
   <!-- FontAwesome for minimal luxury icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <link rel="stylesheet" href="style-v3.css?v=4.0">
+  <link rel="stylesheet" href="style-v3.css?v=4.1">
 </head>
 <body>
 
@@ -451,7 +451,13 @@
 
     <!-- Craftsmanship Detail Section -->
     <section class="heritage-section" id="heritage">
-      <div class="section-container">
+      <!-- Scroll-driven Stitching SVG lines -->
+      <div class="stitch-container">
+        <svg class="stitch-reveal-svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          <path id="stitch-path-left" d="M40 40 L40 760 C40 780 60 780 90 780 L1110 780 C1140 780 1160 760 1160 740 L1160 40" fill="none" stroke="#B08D57" stroke-width="2" stroke-dasharray="3500" stroke-dashoffset="3500" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="section-container" style="position: relative; z-index: 5;">
         <div class="heritage-header scroll-reveal">
           <span class="section-tag">THE CRAFT</span>
           <h2 class="section-title">The Poetry of Generational <em>Hands</em></h2>
@@ -463,12 +469,20 @@
           </div>
           <div class="audio-guide-col">
             <div class="audio-guide-card">
-              <button class="audio-play-btn" id="audio-play-btn" aria-label="Play Heritage Audio">
-                <i class="fa-solid fa-play"></i>
-              </button>
+              <div class="audio-controls">
+                <button class="audio-nav-btn" id="audio-prev-track" aria-label="Previous Track">
+                  <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button class="audio-play-btn" id="audio-play-btn" aria-label="Play Heritage Audio">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="audio-nav-btn" id="audio-next-track" aria-label="Next Track">
+                  <i class="fa-solid fa-forward-step"></i>
+                </button>
+              </div>
               <div class="audio-track-info">
-                <span class="audio-track-title">Sound of the Looms</span>
-                <span class="audio-track-artist">Santoor & Ambient Flute Session</span>
+                <span class="audio-track-title" id="audio-current-title">Sound of the Looms</span>
+                <span class="audio-track-artist" id="audio-current-artist">Santoor & Ambient Flute Session</span>
                 <div class="audio-visualizer" id="audio-visualizer">
                   <div class="visualizer-bar"></div>
                   <div class="visualizer-bar"></div>
@@ -503,6 +517,36 @@
             <div class="craft-text">
               <h3 class="craft-card-title">Traditional Zardozi</h3>
               <p class="craft-card-desc">Zardozi, the art of gold embroidery, was brought to India in the 12th century. Our master craftsmen sew genuine gold wires, metal beads, and pearls onto heavy silk velvet base to create motifs of historical grandeur.</p>
+            </div>
+        </div>
+
+        <!-- Fabric Comparison Studio -->
+        <div class="comparison-studio-wrap scroll-reveal">
+          <div class="comparison-studio-header">
+            <h3 class="comparison-studio-title">Fabric Comparison Studio</h3>
+            <p class="comparison-studio-subtitle">Drag the gold divider left or right to contrast the raw handloom silk texture against completed gold zardozi embroidery.</p>
+          </div>
+          
+          <div class="comparison-slider" id="fabric-comparison-slider">
+            <!-- Background Image: Raw Handloom Silk -->
+            <div class="comparison-img-wrap background-img">
+              <img src="assets/craft_fabric.png" alt="Raw Handloom Silk" class="comparison-img">
+              <span class="slider-label label-left">Raw Handloom Silk</span>
+            </div>
+            
+            <!-- Foreground Image: Zardozi Embroidery (will be clipped) -->
+            <div class="comparison-img-wrap foreground-img" id="comparison-foreground">
+              <img src="assets/craft_embroidery.png" alt="Zardozi Gold Embroidery" class="comparison-img">
+              <span class="slider-label label-right">Zardozi Gold Embroidery</span>
+            </div>
+            
+            <!-- Drag Handle Divider -->
+            <div class="slider-handle" id="comparison-handle">
+              <div class="slider-handle-line"></div>
+              <div class="slider-handle-button">
+                <i class="fa-solid fa-arrows-left-right"></i>
+              </div>
+              <div class="slider-handle-line"></div>
             </div>
           </div>
         </div>
@@ -1004,6 +1048,6 @@
 
   <!-- Three.js WebGL Library for luxury 3D animations -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="app.js?v=4.0" defer></script>
+  <script src="app.js?v=4.1" defer></script>
 </body>
 </html>

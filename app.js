@@ -1085,20 +1085,65 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* -------------------------------------------------------------
-   * 15. HERITAGE AUDIO GUIDE
+   * 15. HERITAGE AUDIO GUIDE (PLAYLIST SUITE)
    * ------------------------------------------------------------- */
   function initHeritageAudio() {
     const playBtn = document.getElementById('audio-play-btn');
+    const prevBtn = document.getElementById('audio-prev-track');
+    const nextBtn = document.getElementById('audio-next-track');
+    const titleEl = document.getElementById('audio-current-title');
+    const artistEl = document.getElementById('audio-current-artist');
     const visualizer = document.getElementById('audio-visualizer');
     
-    if (!playBtn || !visualizer) return;
+    if (!playBtn || !prevBtn || !nextBtn || !titleEl || !artistEl || !visualizer) return;
 
-    // Use a clean, public Indian ambient Santoor track (copyright free)
-    const audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3');
+    // Themed luxury heritage tracks
+    const playlist = [
+      {
+        title: "Sound of the Looms",
+        artist: "Santoor & Ambient Flute Session",
+        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"
+      },
+      {
+        title: "Monsoon Shehnai",
+        artist: "Traditional North Indian Theme",
+        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+      },
+      {
+        title: "Sitar & Tabla Lounge",
+        artist: "Heritage Instrumental Suite",
+        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+      }
+    ];
+
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+    let audio = new Audio(playlist[currentTrackIndex].url);
     audio.loop = true;
     audio.volume = 0.35;
 
-    let isPlaying = false;
+    // Load and play selected track index
+    function loadTrack(index) {
+      const wasPlaying = isPlaying;
+      if (isPlaying) {
+        audio.pause();
+      }
+      
+      currentTrackIndex = index;
+      audio = new Audio(playlist[currentTrackIndex].url);
+      audio.loop = true;
+      audio.volume = 0.35;
+      
+      // Update UI texts
+      titleEl.textContent = playlist[currentTrackIndex].title;
+      artistEl.textContent = playlist[currentTrackIndex].artist;
+
+      if (wasPlaying) {
+        audio.play().then(() => {
+          visualizer.classList.add('playing');
+        }).catch(err => console.error("Audio switch play error:", err));
+      }
+    }
 
     playBtn.addEventListener('click', () => {
       if (!isPlaying) {
@@ -1115,6 +1160,18 @@ document.addEventListener('DOMContentLoaded', () => {
         playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
         visualizer.classList.remove('playing');
       }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      let prevIndex = currentTrackIndex - 1;
+      if (prevIndex < 0) prevIndex = playlist.length - 1;
+      loadTrack(prevIndex);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      let nextIndex = currentTrackIndex + 1;
+      if (nextIndex >= playlist.length) nextIndex = 0;
+      loadTrack(nextIndex);
     });
   }
 
@@ -1346,6 +1403,112 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* -------------------------------------------------------------
+   * 19. STITCH-BY-STITCH SCROLL REVEAL
+   * ------------------------------------------------------------- */
+  function initStitchScrollReveal() {
+    const section = document.getElementById('heritage');
+    const path = document.getElementById('stitch-path-left');
+    
+    if (!section || !path) return;
+
+    // Get the actual length of the SVG path
+    const pathLength = path.getTotalLength();
+    
+    // Set initial dasharray and offset to pathLength so it's fully drawn-out/invisible
+    path.style.strokeDasharray = pathLength;
+    path.style.strokeDashoffset = pathLength;
+
+    // Scroll listener
+    window.addEventListener('scroll', () => {
+      const rect = section.getBoundingClientRect();
+      const viewHeight = window.innerHeight;
+      
+      // Calculate how much of the section has entered the screen
+      // 0 when section enters from the bottom, 1 when section goes off at the top
+      const enterThreshold = viewHeight;
+      const exitThreshold = -rect.height;
+      
+      // Compute scroll completion fraction
+      const totalDist = enterThreshold - exitThreshold;
+      const currentDist = rect.top - exitThreshold;
+      
+      const scrollPercent = 1 - (currentDist / totalDist);
+      const boundedPercent = Math.max(0, Math.min(1, scrollPercent));
+      
+      // Map scroll progress to strokeDashoffset
+      // As user scrolls down, offset goes to 0 (drawing the line)
+      path.style.strokeDashoffset = pathLength - (boundedPercent * pathLength);
+    }, { passive: true });
+  }
+
+  /* -------------------------------------------------------------
+   * 20. FABRIC COMPARISON SLIDER DRAG INTERACTION
+   * ------------------------------------------------------------- */
+  function initFabricComparisonSlider() {
+    const slider = document.getElementById('fabric-comparison-slider');
+    const foreground = document.getElementById('comparison-foreground');
+    const handle = document.getElementById('comparison-handle');
+    
+    if (!slider || !foreground || !handle) return;
+
+    let isDragging = false;
+
+    function moveSlider(clientX) {
+      const rect = slider.getBoundingClientRect();
+      const offsetX = clientX - rect.left;
+      
+      // Calculate split percentage bounded between 0% and 100%
+      const percentage = (offsetX / rect.width) * 100;
+      const boundedPercentage = Math.max(0, Math.min(100, percentage));
+      
+      // Remove transitions during drag to ensure instant follow response
+      foreground.style.transition = 'none';
+      handle.style.transition = 'none';
+      
+      // Update foreground width and handle left offset positions
+      foreground.style.width = boundedPercentage + '%';
+      handle.style.left = boundedPercentage + '%';
+    }
+
+    // Desktop Mouse events
+    slider.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      moveSlider(e.clientX);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      moveSlider(e.clientX);
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+      
+      // Re-enable smooth transition defaults
+      foreground.style.transition = 'width 0.1s ease-out';
+      handle.style.transition = 'left 0.1s ease-out';
+    });
+
+    // Touch events for mobile dragging
+    slider.addEventListener('touchstart', (e) => {
+      isDragging = true;
+      moveSlider(e.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      moveSlider(e.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      isDragging = false;
+      
+      foreground.style.transition = 'width 0.1s ease-out';
+      handle.style.transition = 'left 0.1s ease-out';
+    });
+  }
+
   // Initialize Luxury Features
   initHero3D();
   init3DCardTilt();
@@ -1355,6 +1518,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initOutfitBuilder();
   initCoutureQuestionnaire();
   initMagnifyingLoupe();
+  initStitchScrollReveal();
+  initFabricComparisonSlider();
 
 });
 

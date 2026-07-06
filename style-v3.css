@@ -1617,6 +1617,26 @@ img {
   padding: 10rem 0;
   background-color: var(--bg-color);
   border-top: 1px solid var(--divider);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Scrolling Stitching */
+.stitch-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stitch-reveal-svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.18; /* Extremely delicate watermark feel */
+  overflow: visible;
 }
 
 .heritage-header {
@@ -1665,7 +1685,7 @@ img {
   gap: 1.1rem;
   color: var(--white);
   box-shadow: 0 10px 30px rgba(176, 141, 87, 0.08);
-  width: 320px;
+  width: 380px;
   max-width: 100%;
   transition: all 0.4s var(--ease-custom);
 }
@@ -1674,6 +1694,37 @@ img {
   transform: translateY(-2px);
   box-shadow: 0 15px 35px rgba(176, 141, 87, 0.18);
   border-color: var(--gold);
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.audio-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.68rem;
+  transition: all 0.3s ease;
+}
+
+.audio-nav-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.audio-nav-btn:active {
+  transform: scale(0.92);
 }
 
 .audio-play-btn {
@@ -1836,6 +1887,170 @@ img {
   font-weight: 300;
   color: var(--text-secondary);
   line-height: 1.6;
+}
+
+/* -------------------------------------------------------------
+ * 10.B FABRIC COMPARISON STUDIO SLIDER
+ * ------------------------------------------------------------- */
+.comparison-studio-wrap {
+  margin-top: 8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  position: relative;
+  z-index: 10;
+}
+
+.comparison-studio-header {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.comparison-studio-title {
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.comparison-studio-subtitle {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.comparison-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border: 1px solid var(--divider);
+  box-shadow: 0 20px 50px rgba(176, 141, 87, 0.05);
+  cursor: ew-resize;
+  border-radius: 20px;
+}
+
+.comparison-img-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.comparison-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.background-img {
+  z-index: 1;
+}
+
+.foreground-img {
+  z-index: 2;
+  width: 50%; /* Starts at 50% width selection */
+  overflow: hidden;
+  transition: width 0.1s ease-out; /* Smooth slide-follow */
+}
+
+/* Ensure the image doesn't scale/stretch when width changes */
+.foreground-img .comparison-img {
+  width: 100%;
+  min-width: 100%; /* Fix width */
+  height: 100%;
+}
+
+/* Slider Drag Handle Divider */
+.slider-handle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: var(--gold);
+  z-index: 3;
+  cursor: ew-resize;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: left 0.1s ease-out;
+}
+
+.slider-handle-line {
+  flex: 1;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.slider-handle-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--white);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 15px rgba(26, 22, 19, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.slider-handle:hover .slider-handle-button {
+  transform: scale(1.1);
+}
+
+/* Texture overlay labels */
+.slider-label {
+  position: absolute;
+  bottom: 2rem;
+  padding: 0.6rem 1.2rem;
+  background: rgba(26, 22, 19, 0.85);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: var(--gold);
+  border: 1px solid rgba(176, 141, 87, 0.3);
+  border-radius: 30px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  z-index: 4;
+}
+
+.label-left {
+  left: 2rem;
+}
+
+.label-right {
+  right: 2rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .comparison-slider {
+    aspect-ratio: 4/3; /* Steeper card shape on mobile devices */
+  }
+  .slider-label {
+    bottom: 1rem;
+    font-size: 0.65rem;
+    padding: 0.4rem 0.8rem;
+  }
+  .label-left {
+    left: 1rem;
+  }
+  .label-right {
+    right: 1rem;
+  }
 }
 
 /* -------------------------------------------------------------
